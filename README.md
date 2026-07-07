@@ -14,14 +14,20 @@ Production-style autonomous support resolution agent for the Agentic AI Hackatho
 - Python 3.10+
 - `asyncio` for concurrency
 - OpenAI-compatible LLM API integration (optional, env-based)
+- FastAPI service layer (`/process_ticket`, `/process_tickets`)
+- Streamlit demo UI
 - Standard-library schema validation checks before irreversible actions
 - Deterministic mock tool layer with realistic failures (timeouts, malformed payload)
+- Semantic knowledge retrieval (`src/knowledge_base.py`)
 
 ## Project structure
 - `src/main.py` - entrypoint
 - `src/agent.py` - orchestration loop, retries, triage, action logic
 - `src/mock_tools.py` - simulated tools (read/write actions)
+- `src/knowledge_base.py` - semantic retrieval for policy/FAQ snippets
 - `src/models.py` - typed models and audit schemas
+- `api.py` - FastAPI backend
+- `ui.py` - Streamlit frontend
 - `data/tickets.json` - 20-ticket demo dataset
 - `failure_modes.md` - failure analysis
 - `audit_log.json` - generated after demo run
@@ -68,6 +74,23 @@ Run without LLM:
 python -m src.main --disable-llm
 ```
 
+## Run API backend
+```bash
+uvicorn api:app --reload
+```
+
+API endpoints:
+- `GET /health`
+- `POST /process_ticket`
+- `POST /process_tickets`
+
+## Run UI
+```bash
+streamlit run ui.py
+```
+
+The UI sends ticket requests to `http://localhost:8000/process_ticket`.
+
 ## Run with Docker
 ```bash
 docker build -t hackathon2026-agent .
@@ -111,4 +134,6 @@ git push -u origin master
    - `failure_modes.md`
    - `audit_log.json`
    - `dead_letter_queue.json`
+   - `api.py`
+   - `ui.py`
    - `demo.mp4` (after recording)

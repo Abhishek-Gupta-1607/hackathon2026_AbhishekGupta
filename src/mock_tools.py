@@ -4,6 +4,8 @@ import asyncio
 import random
 from datetime import datetime, timedelta
 
+from src.knowledge_base import semantic_search
+
 random.seed(42)
 
 ORDERS = {
@@ -82,14 +84,8 @@ async def get_product(product_id: str) -> dict:
 
 async def search_knowledge_base(query: str) -> dict:
     await _simulate_latency()
-    q = query.lower()
-    if "refund" in q:
-        return {"snippet": KB["refund"]}
-    if "ship" in q or "track" in q:
-        return {"snippet": KB["shipping"]}
-    if "warranty" in q or "replace" in q:
-        return {"snippet": KB["warranty"]}
-    return {"snippet": "No exact match; escalate if confidence is low."}
+    result = semantic_search(query=query, top_k=2)
+    return {"snippet": result["snippet"], "score": result["score"], "hits": result["hits"]}
 
 
 async def issue_refund(order_id: str, amount: float) -> dict:
