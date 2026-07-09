@@ -23,6 +23,15 @@ class Agent:
         self.retry_budget = retry_budget
         self.llm = llm
         self.enable_llm = enable_llm
+        
+        # Load the ML model
+        import joblib
+        try:
+            self.ml_model = joblib.load("intent_classifier.pkl")
+            print("Loaded ML intent classifier successfully.")
+        except Exception as e:
+            print(f"Could not load ML model: {e}")
+            self.ml_model = None
 
     async def _call_tool(
         self,
@@ -69,6 +78,28 @@ class Agent:
         raise RuntimeError(f"{name} failed after retries: {last_err}")
 
     def _triage(self, ticket: Ticket) -> tuple[Category, Priority]:
+        # If the ML model is loaded, use it for intelligent triage!
+        if getattr(self, "ml_model", None) is not None:
+            try:
+                predicted_intent = self.ml_model.predict([ticket.message])[0]
+                
+                # Map Bitext intents to Agent Categories
+                refund_intents = {"cancel_order", "get_refund", "track_refund", "check_refund_policy", "check_cancellation_fee"}
+                shipping_intents = {"track_order", "delivery_options", "delivery_period", "change_shipping_address", "set_up_shipping_address"}
+                warranty_intents = {"complaint", "review"} # Using complaint as proxy for warranty/replacement cases
+                
+                if predicted_intent in refund_intents:
+                    return Category.REFUND, Priority.HIGH
+                elif predicted_intent in shipping_intents:
+                    return Category.SHIPPING, Priority.MEDIUM
+                elif predicted_intent in warranty_intents:
+                    return Category.WARRANTY, Priority.MEDIUM
+                else:
+                    return Category.ORDER_STATUS, Priority.LOW
+            except Exception as e:
+                print(f"ML triage failed, falling back to keywords: {e}")
+                
+        # Fallback keyword logic
         text = ticket.message.lower()
         if "refund" in text or "money back" in text:
             return Category.REFUND, Priority.HIGH

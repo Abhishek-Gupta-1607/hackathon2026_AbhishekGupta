@@ -14,8 +14,8 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.448449",
-        "ended_at": "2026-04-17T16:06:04.584670",
+        "started_at": "2026-07-07T19:53:55.453321",
+        "ended_at": "2026-07-07T19:53:55.589462",
         "latency_ms": 136,
         "input": {
           "email": "a@example.com"
@@ -31,9 +31,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.584691",
-        "ended_at": "2026-04-17T16:06:04.696894",
-        "latency_ms": 112,
+        "started_at": "2026-07-07T19:53:55.589467",
+        "ended_at": "2026-07-07T19:53:55.701361",
+        "latency_ms": 111,
         "input": {
           "order_id": "ORD-1001"
         },
@@ -42,7 +42,7 @@
           "status": "delivered",
           "delivered_days_ago": 3,
           "amount": 1499.0,
-          "timestamp": "2026-04-17T16:06:04.696873"
+          "timestamp": "2026-07-07T19:53:55.701351"
         },
         "error": null
       },
@@ -50,8 +50,8 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.697837",
-        "ended_at": "2026-04-17T16:06:04.719522",
+        "started_at": "2026-07-07T19:53:55.701385",
+        "ended_at": "2026-07-07T19:53:55.722684",
         "latency_ms": 21,
         "input": {
           "query": "refund: I want a refund for my order, item not needed anymore"
@@ -76,8 +76,8 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.719538",
-        "ended_at": "2026-04-17T16:06:04.866447",
+        "started_at": "2026-07-07T19:53:55.722695",
+        "ended_at": "2026-07-07T19:53:55.869440",
         "latency_ms": 146,
         "input": {
           "order_id": "ORD-1001"
@@ -92,8 +92,8 @@
         "name": "issue_refund",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.866515",
-        "ended_at": "2026-04-17T16:06:04.984155",
+        "started_at": "2026-07-07T19:53:55.869468",
+        "ended_at": "2026-07-07T19:53:55.987077",
         "latency_ms": 117,
         "input": {
           "order_id": "ORD-1001",
@@ -110,9 +110,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.984172",
-        "ended_at": "2026-04-17T16:06:05.160257",
-        "latency_ms": 176,
+        "started_at": "2026-07-07T19:53:55.987096",
+        "ended_at": "2026-07-07T19:53:56.111097",
+        "latency_ms": 124,
         "input": {
           "ticket_id": "T-001",
           "message": "Refund processed. Refund id: RF-ORD-1001. Amount will reflect in 3-5 business days."
@@ -125,25 +125,25 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.448217"
+    "created_at": "2026-07-07T19:53:55.450888"
   },
   {
     "ticket_id": "T-002",
-    "category": "shipping",
-    "priority": "medium",
+    "category": "refund",
+    "priority": "high",
     "confidence": 0.8,
-    "resolvable": true,
-    "reasoning_summary": "customer_tier=silver; status_path=resolved",
-    "final_action": "status_replied",
-    "final_message": "Current order status: in_transit. Guidance: Order status can be shared proactively with tracking guidance.",
-    "escalated": false,
+    "resolvable": false,
+    "reasoning_summary": "customer_tier=silver; refund_path=escalated",
+    "final_action": "escalated_refund_case",
+    "final_message": null,
+    "escalated": true,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.448481",
-        "ended_at": "2026-04-17T16:06:04.474089",
+        "started_at": "2026-07-07T19:53:55.453815",
+        "ended_at": "2026-07-07T19:53:55.479393",
         "latency_ms": 25,
         "input": {
           "email": "b@example.com"
@@ -159,8 +159,8 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.474100",
-        "ended_at": "2026-04-17T16:06:04.655673",
+        "started_at": "2026-07-07T19:53:55.479407",
+        "ended_at": "2026-07-07T19:53:55.661131",
         "latency_ms": 181,
         "input": {
           "order_id": "ORD-1002"
@@ -170,7 +170,7 @@
           "status": "in_transit",
           "delivered_days_ago": null,
           "amount": 899.0,
-          "timestamp": "2026-04-17T16:06:04.655658"
+          "timestamp": "2026-07-07T19:53:55.661114"
         },
         "error": null
       },
@@ -178,11 +178,11 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.655728",
-        "ended_at": "2026-04-17T16:06:04.716634",
-        "latency_ms": 60,
+        "started_at": "2026-07-07T19:53:55.661156",
+        "ended_at": "2026-07-07T19:53:55.722229",
+        "latency_ms": 61,
         "input": {
-          "query": "shipping: Where is my package? tracking not updating"
+          "query": "refund: Where is my package? tracking not updating"
         },
         "output": {
           "snippet": "Order status can be shared proactively with tracking guidance.",
@@ -193,33 +193,51 @@
               "snippet": "Order status can be shared proactively with tracking guidance."
             },
             {
-              "score": 0.056,
-              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
+              "score": 0.059,
+              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
             }
           ]
         },
         "error": null
       },
       {
-        "name": "send_reply",
+        "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.716666",
-        "ended_at": "2026-04-17T16:06:04.882144",
+        "started_at": "2026-07-07T19:53:55.722250",
+        "ended_at": "2026-07-07T19:53:55.887740",
         "latency_ms": 165,
         "input": {
+          "order_id": "ORD-1002"
+        },
+        "output": {
+          "eligible": false,
+          "reason": "status=in_transit"
+        },
+        "error": null
+      },
+      {
+        "name": "escalate",
+        "status": "ok",
+        "attempt": 1,
+        "started_at": "2026-07-07T19:53:55.887764",
+        "ended_at": "2026-07-07T19:53:56.058121",
+        "latency_ms": 170,
+        "input": {
           "ticket_id": "T-002",
-          "message": "Current order status: in_transit. Guidance: Order status can be shared proactively with tracking guidance."
+          "summary": "Refund ineligible (status=in_transit); customer=silver; order_status=in_transit; kb=Order status can be shared proactively with tracking guidance.",
+          "priority": "high"
         },
         "output": {
           "ok": true,
           "ticket_id": "T-002",
-          "message_length": 106
+          "priority": "high",
+          "summary": "Refund ineligible (status=in_transit); customer=silver; order_status=in_transit; kb=Order status can be shared proactively with tracking guidance."
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.448476"
+    "created_at": "2026-07-07T19:53:55.453350"
   },
   {
     "ticket_id": "T-003",
@@ -227,7 +245,7 @@
     "priority": "high",
     "confidence": 0.67,
     "resolvable": false,
-    "reasoning_summary": "customer_tier=bronze; eligibility_schema_error=true; refund_path=escalated",
+    "reasoning_summary": "customer_tier=bronze; refund_path=escalated",
     "final_action": "escalated_refund_case",
     "final_message": null,
     "escalated": true,
@@ -236,8 +254,8 @@
         "name": "get_customer",
         "status": "error",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.448494",
-        "ended_at": "2026-04-17T16:06:04.519064",
+        "started_at": "2026-07-07T19:53:55.454088",
+        "ended_at": "2026-07-07T19:53:55.524633",
         "latency_ms": 70,
         "input": {
           "email": "c@example.com"
@@ -249,8 +267,8 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 2,
-        "started_at": "2026-04-17T16:06:04.670277",
-        "ended_at": "2026-04-17T16:06:04.797586",
+        "started_at": "2026-07-07T19:53:55.675723",
+        "ended_at": "2026-07-07T19:53:55.802841",
         "latency_ms": 127,
         "input": {
           "email": "c@example.com"
@@ -266,8 +284,8 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.797627",
-        "ended_at": "2026-04-17T16:06:04.878970",
+        "started_at": "2026-07-07T19:53:55.802873",
+        "ended_at": "2026-07-07T19:53:55.884195",
         "latency_ms": 81,
         "input": {
           "order_id": "ORD-1003"
@@ -277,7 +295,7 @@
           "status": "delivered",
           "delivered_days_ago": 18,
           "amount": 299.0,
-          "timestamp": "2026-04-17T16:06:04.878949"
+          "timestamp": "2026-07-07T19:53:55.884183"
         },
         "error": null
       },
@@ -285,8 +303,8 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.878997",
-        "ended_at": "2026-04-17T16:06:04.968169",
+        "started_at": "2026-07-07T19:53:55.884211",
+        "ended_at": "2026-07-07T19:53:55.973591",
         "latency_ms": 89,
         "input": {
           "query": "refund: Refund please, product arrived late"
@@ -311,14 +329,15 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.968195",
-        "ended_at": "2026-04-17T16:06:05.138773",
-        "latency_ms": 170,
+        "started_at": "2026-07-07T19:53:55.973619",
+        "ended_at": "2026-07-07T19:53:56.106063",
+        "latency_ms": 132,
         "input": {
           "order_id": "ORD-1003"
         },
         "output": {
-          "bad": "malformed"
+          "eligible": false,
+          "reason": "past_refund_window"
         },
         "error": null
       },
@@ -326,29 +345,29 @@
         "name": "escalate",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.138944",
-        "ended_at": "2026-04-17T16:06:05.202107",
-        "latency_ms": 63,
+        "started_at": "2026-07-07T19:53:56.106100",
+        "ended_at": "2026-07-07T19:53:56.192856",
+        "latency_ms": 86,
         "input": {
           "ticket_id": "T-003",
-          "summary": "Refund ineligible (malformed_eligibility_response); customer=bronze; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products.",
+          "summary": "Refund ineligible (past_refund_window); customer=bronze; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products.",
           "priority": "high"
         },
         "output": {
           "ok": true,
           "ticket_id": "T-003",
           "priority": "high",
-          "summary": "Refund ineligible (malformed_eligibility_response); customer=bronze; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products."
+          "summary": "Refund ineligible (past_refund_window); customer=bronze; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products."
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.448491"
+    "created_at": "2026-07-07T19:53:55.453830"
   },
   {
     "ticket_id": "T-004",
-    "category": "order_status",
-    "priority": "low",
+    "category": "shipping",
+    "priority": "medium",
     "confidence": 0.8,
     "resolvable": true,
     "reasoning_summary": "customer_tier=gold; status_path=resolved",
@@ -360,9 +379,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.448504",
-        "ended_at": "2026-04-17T16:06:04.509752",
-        "latency_ms": 61,
+        "started_at": "2026-07-07T19:53:55.454328",
+        "ended_at": "2026-07-07T19:53:55.515269",
+        "latency_ms": 60,
         "input": {
           "email": "d@example.com"
         },
@@ -377,8 +396,8 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.509767",
-        "ended_at": "2026-04-17T16:06:04.606235",
+        "started_at": "2026-07-07T19:53:55.515284",
+        "ended_at": "2026-07-07T19:53:55.611641",
         "latency_ms": 96,
         "input": {
           "order_id": "ORD-1004"
@@ -388,7 +407,7 @@
           "status": "cancelled",
           "delivered_days_ago": null,
           "amount": 499.0,
-          "timestamp": "2026-04-17T16:06:04.606221"
+          "timestamp": "2026-07-07T19:53:55.611638"
         },
         "error": null
       },
@@ -396,23 +415,23 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.606255",
-        "ended_at": "2026-04-17T16:06:04.743786",
+        "started_at": "2026-07-07T19:53:55.611648",
+        "ended_at": "2026-07-07T19:53:55.749501",
         "latency_ms": 137,
         "input": {
-          "query": "order_status: Need order status update"
+          "query": "shipping: Need order status update"
         },
         "output": {
           "snippet": "Order status can be shared proactively with tracking guidance.",
-          "score": 0.182,
+          "score": 0.167,
           "hits": [
             {
-              "score": 0.182,
+              "score": 0.167,
               "snippet": "Order status can be shared proactively with tracking guidance."
             },
             {
-              "score": 0.0,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "score": 0.067,
+              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
             }
           ]
         },
@@ -422,8 +441,8 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.743853",
-        "ended_at": "2026-04-17T16:06:04.826358",
+        "started_at": "2026-07-07T19:53:55.749532",
+        "ended_at": "2026-07-07T19:53:55.831874",
         "latency_ms": 82,
         "input": {
           "ticket_id": "T-004",
@@ -437,25 +456,25 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.448501"
+    "created_at": "2026-07-07T19:53:55.454099"
   },
   {
     "ticket_id": "T-005",
-    "category": "warranty",
-    "priority": "medium",
-    "confidence": 0.67,
+    "category": "order_status",
+    "priority": "low",
+    "confidence": 0.64,
     "resolvable": true,
-    "reasoning_summary": "customer_tier=gold; warranty_path=resolved",
-    "final_action": "warranty_guidance_replied",
-    "final_message": "Product 'Fitness Band' has 6 months warranty. Next step: issue verification. Warranty claims require product id and issue details before replacement review.",
+    "reasoning_summary": "customer_tier=gold; status_path=resolved",
+    "final_action": "status_replied",
+    "final_message": "Current order status: delivered. Guidance: Warranty claims require product id and issue details before replacement review.",
     "escalated": false,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "error",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.448511",
-        "ended_at": "2026-04-17T16:06:04.601718",
+        "started_at": "2026-07-07T19:53:55.454569",
+        "ended_at": "2026-07-07T19:53:55.608154",
         "latency_ms": 153,
         "input": {
           "email": "a@example.com"
@@ -467,8 +486,8 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 2,
-        "started_at": "2026-04-17T16:06:04.753578",
-        "ended_at": "2026-04-17T16:06:04.802234",
+        "started_at": "2026-07-07T19:53:55.759239",
+        "ended_at": "2026-07-07T19:53:55.807848",
         "latency_ms": 48,
         "input": {
           "email": "a@example.com"
@@ -484,8 +503,8 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.802268",
-        "ended_at": "2026-04-17T16:06:04.840901",
+        "started_at": "2026-07-07T19:53:55.807862",
+        "ended_at": "2026-07-07T19:53:55.846145",
         "latency_ms": 38,
         "input": {
           "order_id": "ORD-1005"
@@ -495,7 +514,7 @@
           "status": "delivered",
           "delivered_days_ago": 1,
           "amount": 1999.0,
-          "timestamp": "2026-04-17T16:06:04.840880"
+          "timestamp": "2026-07-07T19:53:55.846134"
         },
         "error": null
       },
@@ -503,43 +522,25 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.840931",
-        "ended_at": "2026-04-17T16:06:05.007012",
-        "latency_ms": 166,
+        "started_at": "2026-07-07T19:53:55.846165",
+        "ended_at": "2026-07-07T19:53:56.011666",
+        "latency_ms": 165,
         "input": {
-          "query": "warranty: My product is broken, need replacement under warranty"
+          "query": "order_status: My product is broken, need replacement under warranty"
         },
         "output": {
           "snippet": "Warranty claims require product id and issue details before replacement review.",
-          "score": 0.188,
+          "score": 0.167,
           "hits": [
             {
-              "score": 0.188,
+              "score": 0.167,
               "snippet": "Warranty claims require product id and issue details before replacement review."
             },
             {
-              "score": 0.0,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "score": 0.118,
+              "snippet": "Order status can be shared proactively with tracking guidance."
             }
           ]
-        },
-        "error": null
-      },
-      {
-        "name": "get_product",
-        "status": "ok",
-        "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.007041",
-        "ended_at": "2026-04-17T16:06:05.069261",
-        "latency_ms": 62,
-        "input": {
-          "product_id": "PROD-11"
-        },
-        "output": {
-          "product_id": "PROD-11",
-          "name": "Fitness Band",
-          "category": "wearables",
-          "warranty_months": 6
         },
         "error": null
       },
@@ -547,40 +548,40 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.069312",
-        "ended_at": "2026-04-17T16:06:05.141855",
-        "latency_ms": 72,
+        "started_at": "2026-07-07T19:53:56.011693",
+        "ended_at": "2026-07-07T19:53:56.072827",
+        "latency_ms": 61,
         "input": {
           "ticket_id": "T-005",
-          "message": "Product 'Fitness Band' has 6 months warranty. Next step: issue verification. Warranty claims require product id and issue details before replacement review."
+          "message": "Current order status: delivered. Guidance: Warranty claims require product id and issue details before replacement review."
         },
         "output": {
           "ok": true,
           "ticket_id": "T-005",
-          "message_length": 156
+          "message_length": 122
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.448509"
+    "created_at": "2026-07-07T19:53:55.454338"
   },
   {
     "ticket_id": "T-006",
-    "category": "shipping",
-    "priority": "medium",
+    "category": "refund",
+    "priority": "high",
     "confidence": 0.8,
-    "resolvable": true,
-    "reasoning_summary": "customer_tier=bronze; status_path=resolved",
-    "final_action": "status_replied",
-    "final_message": "Current order status: in_transit. Guidance: Shipping delays beyond 5 business days may be compensated after verification.",
-    "escalated": false,
+    "resolvable": false,
+    "reasoning_summary": "customer_tier=bronze; refund_path=escalated",
+    "final_action": "escalated_refund_case",
+    "final_message": null,
+    "escalated": true,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.826632",
-        "ended_at": "2026-04-17T16:06:05.000282",
+        "started_at": "2026-07-07T19:53:55.833753",
+        "ended_at": "2026-07-07T19:53:56.007440",
         "latency_ms": 173,
         "input": {
           "email": "x@example.com"
@@ -596,9 +597,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.000293",
-        "ended_at": "2026-04-17T16:06:05.147937",
-        "latency_ms": 147,
+        "started_at": "2026-07-07T19:53:56.007467",
+        "ended_at": "2026-07-07T19:53:56.036809",
+        "latency_ms": 29,
         "input": {
           "order_id": "ORD-1002"
         },
@@ -607,7 +608,7 @@
           "status": "in_transit",
           "delivered_days_ago": null,
           "amount": 899.0,
-          "timestamp": "2026-04-17T16:06:05.147909"
+          "timestamp": "2026-07-07T19:53:56.036799"
         },
         "error": null
       },
@@ -615,54 +616,72 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.147969",
-        "ended_at": "2026-04-17T16:06:05.284039",
-        "latency_ms": 136,
+        "started_at": "2026-07-07T19:53:56.036826",
+        "ended_at": "2026-07-07T19:53:56.072319",
+        "latency_ms": 35,
         "input": {
-          "query": "shipping: shipping delay compensation?"
+          "query": "refund: shipping delay compensation?"
         },
         "output": {
-          "snippet": "Shipping delays beyond 5 business days may be compensated after verification.",
+          "snippet": "Refund allowed within 7 days from delivery for undamaged products.",
           "score": 0.077,
           "hits": [
             {
               "score": 0.077,
-              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
+              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
             },
             {
-              "score": 0.0,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "score": 0.071,
+              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
             }
           ]
         },
         "error": null
       },
       {
-        "name": "send_reply",
+        "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.284118",
-        "ended_at": "2026-04-17T16:06:05.482972",
-        "latency_ms": 198,
+        "started_at": "2026-07-07T19:53:56.072334",
+        "ended_at": "2026-07-07T19:53:56.110864",
+        "latency_ms": 38,
+        "input": {
+          "order_id": "ORD-1002"
+        },
+        "output": {
+          "eligible": false,
+          "reason": "status=in_transit"
+        },
+        "error": null
+      },
+      {
+        "name": "escalate",
+        "status": "ok",
+        "attempt": 1,
+        "started_at": "2026-07-07T19:53:56.110881",
+        "ended_at": "2026-07-07T19:53:56.169691",
+        "latency_ms": 58,
         "input": {
           "ticket_id": "T-006",
-          "message": "Current order status: in_transit. Guidance: Shipping delays beyond 5 business days may be compensated after verification."
+          "summary": "Refund ineligible (status=in_transit); customer=bronze; order_status=in_transit; kb=Refund allowed within 7 days from delivery for undamaged products.",
+          "priority": "high"
         },
         "output": {
           "ok": true,
           "ticket_id": "T-006",
-          "message_length": 121
+          "priority": "high",
+          "summary": "Refund ineligible (status=in_transit); customer=bronze; order_status=in_transit; kb=Refund allowed within 7 days from delivery for undamaged products."
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.826609"
+    "created_at": "2026-07-07T19:53:55.832002"
   },
   {
     "ticket_id": "T-007",
     "category": "refund",
     "priority": "high",
-    "confidence": 0.6,
+    "confidence": 0.7,
     "resolvable": true,
     "reasoning_summary": "customer_tier=silver; refund_path=resolved",
     "final_action": "refunded_and_replied",
@@ -671,24 +690,11 @@
     "tool_calls": [
       {
         "name": "get_customer",
-        "status": "error",
-        "attempt": 1,
-        "started_at": "2026-04-17T16:06:04.882298",
-        "ended_at": "2026-04-17T16:06:05.001897",
-        "latency_ms": 119,
-        "input": {
-          "email": "b@example.com"
-        },
-        "output": null,
-        "error": "get_customer timeout"
-      },
-      {
-        "name": "get_customer",
         "status": "ok",
-        "attempt": 2,
-        "started_at": "2026-04-17T16:06:05.152539",
-        "ended_at": "2026-04-17T16:06:05.240080",
-        "latency_ms": 87,
+        "attempt": 1,
+        "started_at": "2026-07-07T19:53:56.060057",
+        "ended_at": "2026-07-07T19:53:56.122711",
+        "latency_ms": 62,
         "input": {
           "email": "b@example.com"
         },
@@ -703,9 +709,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.240123",
-        "ended_at": "2026-04-17T16:06:05.371066",
-        "latency_ms": 130,
+        "started_at": "2026-07-07T19:53:56.122726",
+        "ended_at": "2026-07-07T19:53:56.260447",
+        "latency_ms": 137,
         "input": {
           "order_id": "ORD-1001"
         },
@@ -714,7 +720,7 @@
           "status": "delivered",
           "delivered_days_ago": 3,
           "amount": 1499.0,
-          "timestamp": "2026-04-17T16:06:05.371034"
+          "timestamp": "2026-07-07T19:53:56.260441"
         },
         "error": null
       },
@@ -722,9 +728,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.371112",
-        "ended_at": "2026-04-17T16:06:05.515220",
-        "latency_ms": 144,
+        "started_at": "2026-07-07T19:53:56.260456",
+        "ended_at": "2026-07-07T19:53:56.433314",
+        "latency_ms": 172,
         "input": {
           "query": "refund: money back request"
         },
@@ -748,9 +754,9 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.515226",
-        "ended_at": "2026-04-17T16:06:05.693834",
-        "latency_ms": 178,
+        "started_at": "2026-07-07T19:53:56.433332",
+        "ended_at": "2026-07-07T19:53:56.536282",
+        "latency_ms": 102,
         "input": {
           "order_id": "ORD-1001"
         },
@@ -764,9 +770,9 @@
         "name": "issue_refund",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.693844",
-        "ended_at": "2026-04-17T16:06:05.753860",
-        "latency_ms": 60,
+        "started_at": "2026-07-07T19:53:56.536299",
+        "ended_at": "2026-07-07T19:53:56.629277",
+        "latency_ms": 92,
         "input": {
           "order_id": "ORD-1001",
           "amount": 1499.0
@@ -782,9 +788,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.753870",
-        "ended_at": "2026-04-17T16:06:05.918448",
-        "latency_ms": 164,
+        "started_at": "2026-07-07T19:53:56.629296",
+        "ended_at": "2026-07-07T19:53:56.763306",
+        "latency_ms": 134,
         "input": {
           "ticket_id": "T-007",
           "message": "Refund processed. Refund id: RF-ORD-1001. Amount will reflect in 3-5 business days."
@@ -797,7 +803,7 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:04.882280"
+    "created_at": "2026-07-07T19:53:56.058236"
   },
   {
     "ticket_id": "T-008",
@@ -814,9 +820,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.141995",
-        "ended_at": "2026-04-17T16:06:05.181476",
-        "latency_ms": 39,
+        "started_at": "2026-07-07T19:53:56.073755",
+        "ended_at": "2026-07-07T19:53:56.144855",
+        "latency_ms": 71,
         "input": {
           "email": "c@example.com"
         },
@@ -831,9 +837,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.181553",
-        "ended_at": "2026-04-17T16:06:05.251351",
-        "latency_ms": 69,
+        "started_at": "2026-07-07T19:53:56.144870",
+        "ended_at": "2026-07-07T19:53:56.195930",
+        "latency_ms": 51,
         "input": {
           "order_id": "ORD-1003"
         },
@@ -842,7 +848,7 @@
           "status": "delivered",
           "delivered_days_ago": 18,
           "amount": 299.0,
-          "timestamp": "2026-04-17T16:06:05.251344"
+          "timestamp": "2026-07-07T19:53:56.195924"
         },
         "error": null
       },
@@ -850,9 +856,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.251368",
-        "ended_at": "2026-04-17T16:06:05.341165",
-        "latency_ms": 89,
+        "started_at": "2026-07-07T19:53:56.195943",
+        "ended_at": "2026-07-07T19:53:56.317354",
+        "latency_ms": 121,
         "input": {
           "query": "order_status: order delivered?"
         },
@@ -876,9 +882,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.341234",
-        "ended_at": "2026-04-17T16:06:05.477614",
-        "latency_ms": 136,
+        "started_at": "2026-07-07T19:53:56.317377",
+        "ended_at": "2026-07-07T19:53:56.344214",
+        "latency_ms": 26,
         "input": {
           "ticket_id": "T-008",
           "message": "Current order status: delivered. Guidance: Order status can be shared proactively with tracking guidance."
@@ -891,7 +897,7 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.141974"
+    "created_at": "2026-07-07T19:53:56.072892"
   },
   {
     "ticket_id": "T-009",
@@ -908,9 +914,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.160453",
-        "ended_at": "2026-04-17T16:06:05.251232",
-        "latency_ms": 90,
+        "started_at": "2026-07-07T19:53:56.112421",
+        "ended_at": "2026-07-07T19:53:56.181560",
+        "latency_ms": 69,
         "input": {
           "email": "d@example.com"
         },
@@ -925,9 +931,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.251276",
-        "ended_at": "2026-04-17T16:06:05.403696",
-        "latency_ms": 152,
+        "started_at": "2026-07-07T19:53:56.181575",
+        "ended_at": "2026-07-07T19:53:56.270916",
+        "latency_ms": 89,
         "input": {
           "order_id": "ORD-1005"
         },
@@ -936,7 +942,7 @@
           "status": "delivered",
           "delivered_days_ago": 1,
           "amount": 1999.0,
-          "timestamp": "2026-04-17T16:06:05.403679"
+          "timestamp": "2026-07-07T19:53:56.270913"
         },
         "error": null
       },
@@ -944,9 +950,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.403727",
-        "ended_at": "2026-04-17T16:06:05.430622",
-        "latency_ms": 26,
+        "started_at": "2026-07-07T19:53:56.270920",
+        "ended_at": "2026-07-07T19:53:56.333169",
+        "latency_ms": 62,
         "input": {
           "query": "shipping: track my order please"
         },
@@ -970,9 +976,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.430702",
-        "ended_at": "2026-04-17T16:06:05.508086",
-        "latency_ms": 77,
+        "started_at": "2026-07-07T19:53:56.333188",
+        "ended_at": "2026-07-07T19:53:56.392308",
+        "latency_ms": 59,
         "input": {
           "ticket_id": "T-009",
           "message": "Current order status: delivered. Guidance: Order status can be shared proactively with tracking guidance."
@@ -985,7 +991,7 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.160423"
+    "created_at": "2026-07-07T19:53:56.111178"
   },
   {
     "ticket_id": "T-010",
@@ -1002,9 +1008,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.202346",
-        "ended_at": "2026-04-17T16:06:05.392162",
-        "latency_ms": 189,
+        "started_at": "2026-07-07T19:53:56.171323",
+        "ended_at": "2026-07-07T19:53:56.323284",
+        "latency_ms": 151,
         "input": {
           "email": "a@example.com"
         },
@@ -1019,9 +1025,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.392203",
-        "ended_at": "2026-04-17T16:06:05.552623",
-        "latency_ms": 160,
+        "started_at": "2026-07-07T19:53:56.323306",
+        "ended_at": "2026-07-07T19:53:56.392415",
+        "latency_ms": 69,
         "input": {
           "order_id": "ORD-1004"
         },
@@ -1030,7 +1036,7 @@
           "status": "cancelled",
           "delivered_days_ago": null,
           "amount": 499.0,
-          "timestamp": "2026-04-17T16:06:05.552619"
+          "timestamp": "2026-07-07T19:53:56.392407"
         },
         "error": null
       },
@@ -1038,9 +1044,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.552629",
-        "ended_at": "2026-04-17T16:06:05.621446",
-        "latency_ms": 68,
+        "started_at": "2026-07-07T19:53:56.392431",
+        "ended_at": "2026-07-07T19:53:56.470231",
+        "latency_ms": 77,
         "input": {
           "query": "refund: refund on cancelled order"
         },
@@ -1064,9 +1070,9 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.621451",
-        "ended_at": "2026-04-17T16:06:05.686507",
-        "latency_ms": 65,
+        "started_at": "2026-07-07T19:53:56.470249",
+        "ended_at": "2026-07-07T19:53:56.538185",
+        "latency_ms": 67,
         "input": {
           "order_id": "ORD-1004"
         },
@@ -1080,9 +1086,9 @@
         "name": "escalate",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.686525",
-        "ended_at": "2026-04-17T16:06:05.869254",
-        "latency_ms": 182,
+        "started_at": "2026-07-07T19:53:56.538208",
+        "ended_at": "2026-07-07T19:53:56.738896",
+        "latency_ms": 200,
         "input": {
           "ticket_id": "T-010",
           "summary": "Refund ineligible (status=cancelled); customer=gold; order_status=cancelled; kb=Order status can be shared proactively with tracking guidance.",
@@ -1097,26 +1103,26 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.202310"
+    "created_at": "2026-07-07T19:53:56.169796"
   },
   {
     "ticket_id": "T-011",
-    "category": "order_status",
-    "priority": "low",
+    "category": "refund",
+    "priority": "high",
     "confidence": 0.8,
-    "resolvable": true,
-    "reasoning_summary": "customer_tier=silver; status_path=resolved",
-    "final_action": "status_replied",
-    "final_message": "Current order status: in_transit. Guidance: Order status can be shared proactively with tracking guidance.",
-    "escalated": false,
+    "resolvable": false,
+    "reasoning_summary": "customer_tier=silver; refund_path=escalated",
+    "final_action": "escalated_refund_case",
+    "final_message": null,
+    "escalated": true,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.477699",
-        "ended_at": "2026-04-17T16:06:05.546480",
-        "latency_ms": 68,
+        "started_at": "2026-07-07T19:53:56.194088",
+        "ended_at": "2026-07-07T19:53:56.394253",
+        "latency_ms": 200,
         "input": {
           "email": "b@example.com"
         },
@@ -1131,8 +1137,8 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.546495",
-        "ended_at": "2026-04-17T16:06:05.732187",
+        "started_at": "2026-07-07T19:53:56.394264",
+        "ended_at": "2026-07-07T19:53:56.579994",
         "latency_ms": 185,
         "input": {
           "order_id": "ORD-1002"
@@ -1142,7 +1148,7 @@
           "status": "in_transit",
           "delivered_days_ago": null,
           "amount": 899.0,
-          "timestamp": "2026-04-17T16:06:05.732182"
+          "timestamp": "2026-07-07T19:53:56.579979"
         },
         "error": null
       },
@@ -1150,48 +1156,66 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.732196",
-        "ended_at": "2026-04-17T16:06:05.761770",
-        "latency_ms": 29,
+        "started_at": "2026-07-07T19:53:56.580014",
+        "ended_at": "2026-07-07T19:53:56.617557",
+        "latency_ms": 37,
         "input": {
-          "query": "order_status: status update for shipment"
+          "query": "refund: status update for shipment"
         },
         "output": {
-          "snippet": "Order status can be shared proactively with tracking guidance.",
-          "score": 0.167,
+          "snippet": "Refund allowed within 7 days from delivery for undamaged products.",
+          "score": 0.154,
           "hits": [
             {
-              "score": 0.167,
-              "snippet": "Order status can be shared proactively with tracking guidance."
+              "score": 0.154,
+              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
             },
             {
-              "score": 0.071,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "score": 0.077,
+              "snippet": "Order status can be shared proactively with tracking guidance."
             }
           ]
         },
         "error": null
       },
       {
-        "name": "send_reply",
+        "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.761799",
-        "ended_at": "2026-04-17T16:06:05.858786",
-        "latency_ms": 97,
+        "started_at": "2026-07-07T19:53:56.617574",
+        "ended_at": "2026-07-07T19:53:56.647146",
+        "latency_ms": 29,
+        "input": {
+          "order_id": "ORD-1002"
+        },
+        "output": {
+          "eligible": false,
+          "reason": "status=in_transit"
+        },
+        "error": null
+      },
+      {
+        "name": "escalate",
+        "status": "ok",
+        "attempt": 1,
+        "started_at": "2026-07-07T19:53:56.647175",
+        "ended_at": "2026-07-07T19:53:56.743509",
+        "latency_ms": 96,
         "input": {
           "ticket_id": "T-011",
-          "message": "Current order status: in_transit. Guidance: Order status can be shared proactively with tracking guidance."
+          "summary": "Refund ineligible (status=in_transit); customer=silver; order_status=in_transit; kb=Refund allowed within 7 days from delivery for undamaged products.",
+          "priority": "high"
         },
         "output": {
           "ok": true,
           "ticket_id": "T-011",
-          "message_length": 106
+          "priority": "high",
+          "summary": "Refund ineligible (status=in_transit); customer=silver; order_status=in_transit; kb=Refund allowed within 7 days from delivery for undamaged products."
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.477688"
+    "created_at": "2026-07-07T19:53:56.192940"
   },
   {
     "ticket_id": "T-012",
@@ -1208,9 +1232,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.483032",
-        "ended_at": "2026-04-17T16:06:05.542054",
-        "latency_ms": 59,
+        "started_at": "2026-07-07T19:53:56.346134",
+        "ended_at": "2026-07-07T19:53:56.536234",
+        "latency_ms": 190,
         "input": {
           "email": "c@example.com"
         },
@@ -1225,9 +1249,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.542061",
-        "ended_at": "2026-04-17T16:06:05.681121",
-        "latency_ms": 139,
+        "started_at": "2026-07-07T19:53:56.536249",
+        "ended_at": "2026-07-07T19:53:56.662307",
+        "latency_ms": 126,
         "input": {
           "order_id": "ORD-1005"
         },
@@ -1236,7 +1260,7 @@
           "status": "delivered",
           "delivered_days_ago": 1,
           "amount": 1999.0,
-          "timestamp": "2026-04-17T16:06:05.681116"
+          "timestamp": "2026-07-07T19:53:56.662295"
         },
         "error": null
       },
@@ -1244,9 +1268,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.681128",
-        "ended_at": "2026-04-17T16:06:05.749581",
-        "latency_ms": 68,
+        "started_at": "2026-07-07T19:53:56.662320",
+        "ended_at": "2026-07-07T19:53:56.778706",
+        "latency_ms": 116,
         "input": {
           "query": "warranty: warranty claim for device overheating"
         },
@@ -1270,9 +1294,9 @@
         "name": "get_product",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.749599",
-        "ended_at": "2026-04-17T16:06:05.790537",
-        "latency_ms": 40,
+        "started_at": "2026-07-07T19:53:56.778730",
+        "ended_at": "2026-07-07T19:53:56.847933",
+        "latency_ms": 69,
         "input": {
           "product_id": "PROD-12"
         },
@@ -1288,9 +1312,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.790583",
-        "ended_at": "2026-04-17T16:06:05.822295",
-        "latency_ms": 31,
+        "started_at": "2026-07-07T19:53:56.847981",
+        "ended_at": "2026-07-07T19:53:56.984513",
+        "latency_ms": 136,
         "input": {
           "ticket_id": "T-012",
           "message": "Product 'Coffee Maker' has 24 months warranty. Next step: issue verification. Refund allowed within 7 days from delivery for undamaged products."
@@ -1303,7 +1327,7 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.483024"
+    "created_at": "2026-07-07T19:53:56.344306"
   },
   {
     "ticket_id": "T-013",
@@ -1320,9 +1344,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.508141",
-        "ended_at": "2026-04-17T16:06:05.698433",
-        "latency_ms": 190,
+        "started_at": "2026-07-07T19:53:56.394204",
+        "ended_at": "2026-07-07T19:53:56.533347",
+        "latency_ms": 139,
         "input": {
           "email": "d@example.com"
         },
@@ -1337,9 +1361,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.698442",
-        "ended_at": "2026-04-17T16:06:05.811361",
-        "latency_ms": 112,
+        "started_at": "2026-07-07T19:53:56.533377",
+        "ended_at": "2026-07-07T19:53:56.655406",
+        "latency_ms": 122,
         "input": {
           "order_id": "ORD-1003"
         },
@@ -1348,7 +1372,7 @@
           "status": "delivered",
           "delivered_days_ago": 18,
           "amount": 299.0,
-          "timestamp": "2026-04-17T16:06:05.811332"
+          "timestamp": "2026-07-07T19:53:56.655397"
         },
         "error": null
       },
@@ -1356,9 +1380,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.811396",
-        "ended_at": "2026-04-17T16:06:06.011005",
-        "latency_ms": 199,
+        "started_at": "2026-07-07T19:53:56.655418",
+        "ended_at": "2026-07-07T19:53:56.744460",
+        "latency_ms": 89,
         "input": {
           "query": "refund: I need a refund now"
         },
@@ -1382,9 +1406,9 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.011037",
-        "ended_at": "2026-04-17T16:06:06.110691",
-        "latency_ms": 99,
+        "started_at": "2026-07-07T19:53:56.744472",
+        "ended_at": "2026-07-07T19:53:56.766897",
+        "latency_ms": 22,
         "input": {
           "order_id": "ORD-1003"
         },
@@ -1398,9 +1422,9 @@
         "name": "escalate",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.110793",
-        "ended_at": "2026-04-17T16:06:06.185968",
-        "latency_ms": 75,
+        "started_at": "2026-07-07T19:53:56.766918",
+        "ended_at": "2026-07-07T19:53:56.884522",
+        "latency_ms": 117,
         "input": {
           "ticket_id": "T-013",
           "summary": "Refund ineligible (past_refund_window); customer=gold; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products.",
@@ -1415,26 +1439,26 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.508134"
+    "created_at": "2026-07-07T19:53:56.392504"
   },
   {
     "ticket_id": "T-014",
-    "category": "warranty",
-    "priority": "medium",
+    "category": "refund",
+    "priority": "high",
     "confidence": 0.8,
-    "resolvable": true,
-    "reasoning_summary": "customer_tier=gold; warranty_path=resolved",
-    "final_action": "warranty_guidance_replied",
-    "final_message": "Product 'Coffee Maker' has 24 months warranty. Next step: issue verification. Warranty claims require product id and issue details before replacement review.",
-    "escalated": false,
+    "resolvable": false,
+    "reasoning_summary": "customer_tier=gold; eligibility_schema_error=true; refund_path=escalated",
+    "final_action": "escalated_refund_case",
+    "final_message": null,
+    "escalated": true,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.822516",
-        "ended_at": "2026-04-17T16:06:05.938512",
-        "latency_ms": 116,
+        "started_at": "2026-07-07T19:53:56.740840",
+        "ended_at": "2026-07-07T19:53:56.936698",
+        "latency_ms": 195,
         "input": {
           "email": "a@example.com"
         },
@@ -1449,9 +1473,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.938555",
-        "ended_at": "2026-04-17T16:06:06.082573",
-        "latency_ms": 144,
+        "started_at": "2026-07-07T19:53:56.936713",
+        "ended_at": "2026-07-07T19:53:57.122087",
+        "latency_ms": 185,
         "input": {
           "order_id": "ORD-1001"
         },
@@ -1460,7 +1484,7 @@
           "status": "delivered",
           "delivered_days_ago": 3,
           "amount": 1499.0,
-          "timestamp": "2026-04-17T16:06:06.082538"
+          "timestamp": "2026-07-07T19:53:57.122073"
         },
         "error": null
       },
@@ -1468,85 +1492,84 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.082617",
-        "ended_at": "2026-04-17T16:06:06.268251",
-        "latency_ms": 185,
+        "started_at": "2026-07-07T19:53:57.122103",
+        "ended_at": "2026-07-07T19:53:57.143373",
+        "latency_ms": 21,
         "input": {
-          "query": "warranty: replace broken machine"
+          "query": "refund: replace broken machine"
         },
         "output": {
-          "snippet": "Warranty claims require product id and issue details before replacement review.",
-          "score": 0.071,
+          "snippet": "Refund allowed within 7 days from delivery for undamaged products.",
+          "score": 0.077,
           "hits": [
             {
-              "score": 0.071,
-              "snippet": "Warranty claims require product id and issue details before replacement review."
+              "score": 0.077,
+              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
             },
             {
               "score": 0.0,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
             }
           ]
         },
         "error": null
       },
       {
-        "name": "get_product",
+        "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.268306",
-        "ended_at": "2026-04-17T16:06:06.293150",
-        "latency_ms": 24,
+        "started_at": "2026-07-07T19:53:57.143389",
+        "ended_at": "2026-07-07T19:53:57.222843",
+        "latency_ms": 79,
         "input": {
-          "product_id": "PROD-12"
+          "order_id": "ORD-1001"
         },
         "output": {
-          "product_id": "PROD-12",
-          "name": "Coffee Maker",
-          "category": "appliances",
-          "warranty_months": 24
+          "bad": "malformed"
         },
         "error": null
       },
       {
-        "name": "send_reply",
+        "name": "escalate",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.293242",
-        "ended_at": "2026-04-17T16:06:06.480877",
-        "latency_ms": 187,
+        "started_at": "2026-07-07T19:53:57.222876",
+        "ended_at": "2026-07-07T19:53:57.401192",
+        "latency_ms": 178,
         "input": {
           "ticket_id": "T-014",
-          "message": "Product 'Coffee Maker' has 24 months warranty. Next step: issue verification. Warranty claims require product id and issue details before replacement review."
+          "summary": "Refund ineligible (malformed_eligibility_response); customer=gold; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products.",
+          "priority": "high"
         },
         "output": {
           "ok": true,
           "ticket_id": "T-014",
-          "message_length": 157
+          "priority": "high",
+          "summary": "Refund ineligible (malformed_eligibility_response); customer=gold; order_status=delivered; kb=Refund allowed within 7 days from delivery for undamaged products."
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.822483"
+    "created_at": "2026-07-07T19:53:56.739021"
   },
   {
     "ticket_id": "T-015",
-    "category": "shipping",
-    "priority": "medium",
+    "category": "order_status",
+    "priority": "low",
     "confidence": 0.7,
     "resolvable": true,
     "reasoning_summary": "customer_tier=silver; status_path=resolved",
     "final_action": "status_replied",
-    "final_message": "Current order status: delivered. Guidance: Shipping delays beyond 5 business days may be compensated after verification.",
+    "final_message": "Current order status: delivered. Guidance: Order status can be shared proactively with tracking guidance.",
     "escalated": false,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.859024",
-        "ended_at": "2026-04-17T16:06:06.054233",
-        "latency_ms": 195,
+        "started_at": "2026-07-07T19:53:56.744326",
+        "ended_at": "2026-07-07T19:53:56.919839",
+        "latency_ms": 175,
         "input": {
           "email": "b@example.com"
         },
@@ -1561,9 +1584,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.054266",
-        "ended_at": "2026-04-17T16:06:06.164818",
-        "latency_ms": 110,
+        "started_at": "2026-07-07T19:53:56.919853",
+        "ended_at": "2026-07-07T19:53:57.098565",
+        "latency_ms": 178,
         "input": {
           "order_id": "ORD-1005"
         },
@@ -1572,7 +1595,7 @@
           "status": "delivered",
           "delivered_days_ago": 1,
           "amount": 1999.0,
-          "timestamp": "2026-04-17T16:06:06.164767"
+          "timestamp": "2026-07-07T19:53:57.098557"
         },
         "error": null
       },
@@ -1580,19 +1603,19 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.164872",
-        "ended_at": "2026-04-17T16:06:06.295009",
-        "latency_ms": 130,
+        "started_at": "2026-07-07T19:53:57.098580",
+        "ended_at": "2026-07-07T19:53:57.259201",
+        "latency_ms": 160,
         "input": {
-          "query": "shipping: where is my package"
+          "query": "order_status: where is my package"
         },
         "output": {
-          "snippet": "Shipping delays beyond 5 business days may be compensated after verification.",
-          "score": 0.067,
+          "snippet": "Order status can be shared proactively with tracking guidance.",
+          "score": 0.154,
           "hits": [
             {
-              "score": 0.067,
-              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
+              "score": 0.154,
+              "snippet": "Order status can be shared proactively with tracking guidance."
             },
             {
               "score": 0.0,
@@ -1606,22 +1629,22 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.295061",
-        "ended_at": "2026-04-17T16:06:06.474489",
-        "latency_ms": 179,
+        "started_at": "2026-07-07T19:53:57.259216",
+        "ended_at": "2026-07-07T19:53:57.367786",
+        "latency_ms": 108,
         "input": {
           "ticket_id": "T-015",
-          "message": "Current order status: delivered. Guidance: Shipping delays beyond 5 business days may be compensated after verification."
+          "message": "Current order status: delivered. Guidance: Order status can be shared proactively with tracking guidance."
         },
         "output": {
           "ok": true,
           "ticket_id": "T-015",
-          "message_length": 120
+          "message_length": 105
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.858996"
+    "created_at": "2026-07-07T19:53:56.743570"
   },
   {
     "ticket_id": "T-016",
@@ -1638,9 +1661,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.869363",
-        "ended_at": "2026-04-17T16:06:06.045655",
-        "latency_ms": 176,
+        "started_at": "2026-07-07T19:53:56.764258",
+        "ended_at": "2026-07-07T19:53:56.915103",
+        "latency_ms": 150,
         "input": {
           "email": "c@example.com"
         },
@@ -1655,9 +1678,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.045740",
-        "ended_at": "2026-04-17T16:06:06.237931",
-        "latency_ms": 192,
+        "started_at": "2026-07-07T19:53:56.915134",
+        "ended_at": "2026-07-07T19:53:57.017920",
+        "latency_ms": 102,
         "input": {
           "order_id": "ORD-1004"
         },
@@ -1666,7 +1689,7 @@
           "status": "cancelled",
           "delivered_days_ago": null,
           "amount": 499.0,
-          "timestamp": "2026-04-17T16:06:06.237914"
+          "timestamp": "2026-07-07T19:53:57.017908"
         },
         "error": null
       },
@@ -1674,9 +1697,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.237959",
-        "ended_at": "2026-04-17T16:06:06.259464",
-        "latency_ms": 21,
+        "started_at": "2026-07-07T19:53:57.017938",
+        "ended_at": "2026-07-07T19:53:57.154050",
+        "latency_ms": 136,
         "input": {
           "query": "refund: need refund"
         },
@@ -1700,9 +1723,9 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.259526",
-        "ended_at": "2026-04-17T16:06:06.339212",
-        "latency_ms": 79,
+        "started_at": "2026-07-07T19:53:57.154063",
+        "ended_at": "2026-07-07T19:53:57.178635",
+        "latency_ms": 24,
         "input": {
           "order_id": "ORD-1004"
         },
@@ -1716,8 +1739,8 @@
         "name": "escalate",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.339301",
-        "ended_at": "2026-04-17T16:06:06.415883",
+        "started_at": "2026-07-07T19:53:57.178660",
+        "ended_at": "2026-07-07T19:53:57.254929",
         "latency_ms": 76,
         "input": {
           "ticket_id": "T-016",
@@ -1733,12 +1756,12 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.869349"
+    "created_at": "2026-07-07T19:53:56.763374"
   },
   {
     "ticket_id": "T-017",
-    "category": "order_status",
-    "priority": "low",
+    "category": "shipping",
+    "priority": "medium",
     "confidence": 0.7,
     "resolvable": true,
     "reasoning_summary": "customer_tier=gold; status_path=resolved",
@@ -1750,9 +1773,9 @@
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.918666",
-        "ended_at": "2026-04-17T16:06:05.941121",
-        "latency_ms": 22,
+        "started_at": "2026-07-07T19:53:56.886413",
+        "ended_at": "2026-07-07T19:53:56.927212",
+        "latency_ms": 40,
         "input": {
           "email": "d@example.com"
         },
@@ -1767,9 +1790,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:05.941141",
-        "ended_at": "2026-04-17T16:06:06.010562",
-        "latency_ms": 69,
+        "started_at": "2026-07-07T19:53:56.927228",
+        "ended_at": "2026-07-07T19:53:57.038431",
+        "latency_ms": 111,
         "input": {
           "order_id": "ORD-1002"
         },
@@ -1778,7 +1801,7 @@
           "status": "in_transit",
           "delivered_days_ago": null,
           "amount": 899.0,
-          "timestamp": "2026-04-17T16:06:06.010519"
+          "timestamp": "2026-07-07T19:53:57.038421"
         },
         "error": null
       },
@@ -1786,23 +1809,23 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.010624",
-        "ended_at": "2026-04-17T16:06:06.051729",
-        "latency_ms": 41,
+        "started_at": "2026-07-07T19:53:57.038445",
+        "ended_at": "2026-07-07T19:53:57.087147",
+        "latency_ms": 48,
         "input": {
-          "query": "order_status: order status?"
+          "query": "shipping: order status?"
         },
         "output": {
           "snippet": "Order status can be shared proactively with tracking guidance.",
-          "score": 0.222,
+          "score": 0.2,
           "hits": [
             {
-              "score": 0.222,
+              "score": 0.2,
               "snippet": "Order status can be shared proactively with tracking guidance."
             },
             {
-              "score": 0.0,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "score": 0.077,
+              "snippet": "Shipping delays beyond 5 business days may be compensated after verification."
             }
           ]
         },
@@ -1812,9 +1835,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.051780",
-        "ended_at": "2026-04-17T16:06:06.230910",
-        "latency_ms": 179,
+        "started_at": "2026-07-07T19:53:57.087169",
+        "ended_at": "2026-07-07T19:53:57.245487",
+        "latency_ms": 158,
         "input": {
           "ticket_id": "T-017",
           "message": "Current order status: in_transit. Guidance: Order status can be shared proactively with tracking guidance."
@@ -1827,26 +1850,26 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:05.918634"
+    "created_at": "2026-07-07T19:53:56.884632"
   },
   {
     "ticket_id": "T-018",
-    "category": "warranty",
-    "priority": "medium",
+    "category": "order_status",
+    "priority": "low",
     "confidence": 0.8,
     "resolvable": true,
-    "reasoning_summary": "customer_tier=gold; warranty_path=resolved",
-    "final_action": "warranty_guidance_replied",
-    "final_message": "Product 'Noise Cancelling Headphones' has 12 months warranty. Next step: issue verification. Warranty claims require product id and issue details before replacement review.",
+    "reasoning_summary": "customer_tier=gold; status_path=resolved",
+    "final_action": "status_replied",
+    "final_message": "Current order status: delivered. Guidance: Order status can be shared proactively with tracking guidance.",
     "escalated": false,
     "tool_calls": [
       {
         "name": "get_customer",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.186446",
-        "ended_at": "2026-04-17T16:06:06.234918",
-        "latency_ms": 48,
+        "started_at": "2026-07-07T19:53:56.986445",
+        "ended_at": "2026-07-07T19:53:57.164216",
+        "latency_ms": 177,
         "input": {
           "email": "a@example.com"
         },
@@ -1861,9 +1884,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.235013",
-        "ended_at": "2026-04-17T16:06:06.395965",
-        "latency_ms": 160,
+        "started_at": "2026-07-07T19:53:57.164235",
+        "ended_at": "2026-07-07T19:53:57.343160",
+        "latency_ms": 178,
         "input": {
           "order_id": "ORD-1003"
         },
@@ -1872,7 +1895,7 @@
           "status": "delivered",
           "delivered_days_ago": 18,
           "amount": 299.0,
-          "timestamp": "2026-04-17T16:06:06.395942"
+          "timestamp": "2026-07-07T19:53:57.343142"
         },
         "error": null
       },
@@ -1880,43 +1903,25 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.395999",
-        "ended_at": "2026-04-17T16:06:06.587137",
-        "latency_ms": 191,
+        "started_at": "2026-07-07T19:53:57.343193",
+        "ended_at": "2026-07-07T19:53:57.501735",
+        "latency_ms": 158,
         "input": {
-          "query": "warranty: warranty support needed"
+          "query": "order_status: warranty support needed"
         },
         "output": {
-          "snippet": "Warranty claims require product id and issue details before replacement review.",
-          "score": 0.077,
+          "snippet": "Order status can be shared proactively with tracking guidance.",
+          "score": 0.167,
           "hits": [
             {
-              "score": 0.077,
-              "snippet": "Warranty claims require product id and issue details before replacement review."
+              "score": 0.167,
+              "snippet": "Order status can be shared proactively with tracking guidance."
             },
             {
-              "score": 0.0,
-              "snippet": "Refund allowed within 7 days from delivery for undamaged products."
+              "score": 0.067,
+              "snippet": "Warranty claims require product id and issue details before replacement review."
             }
           ]
-        },
-        "error": null
-      },
-      {
-        "name": "get_product",
-        "status": "ok",
-        "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.587193",
-        "ended_at": "2026-04-17T16:06:06.655638",
-        "latency_ms": 68,
-        "input": {
-          "product_id": "PROD-10"
-        },
-        "output": {
-          "product_id": "PROD-10",
-          "name": "Noise Cancelling Headphones",
-          "category": "electronics",
-          "warranty_months": 12
         },
         "error": null
       },
@@ -1924,28 +1929,28 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.655702",
-        "ended_at": "2026-04-17T16:06:06.753133",
-        "latency_ms": 97,
+        "started_at": "2026-07-07T19:53:57.501765",
+        "ended_at": "2026-07-07T19:53:57.570377",
+        "latency_ms": 68,
         "input": {
           "ticket_id": "T-018",
-          "message": "Product 'Noise Cancelling Headphones' has 12 months warranty. Next step: issue verification. Warranty claims require product id and issue details before replacement review."
+          "message": "Current order status: delivered. Guidance: Order status can be shared proactively with tracking guidance."
         },
         "output": {
           "ok": true,
           "ticket_id": "T-018",
-          "message_length": 172
+          "message_length": 105
         },
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:06.186397"
+    "created_at": "2026-07-07T19:53:56.984640"
   },
   {
     "ticket_id": "T-019",
     "category": "refund",
     "priority": "high",
-    "confidence": 0.69,
+    "confidence": 0.8,
     "resolvable": true,
     "reasoning_summary": "customer_tier=silver; refund_path=resolved",
     "final_action": "refunded_and_replied",
@@ -1954,24 +1959,11 @@
     "tool_calls": [
       {
         "name": "get_customer",
-        "status": "error",
-        "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.231321",
-        "ended_at": "2026-04-17T16:06:06.389859",
-        "latency_ms": 158,
-        "input": {
-          "email": "b@example.com"
-        },
-        "output": null,
-        "error": "get_customer timeout"
-      },
-      {
-        "name": "get_customer",
         "status": "ok",
-        "attempt": 2,
-        "started_at": "2026-04-17T16:06:06.541165",
-        "ended_at": "2026-04-17T16:06:06.585345",
-        "latency_ms": 44,
+        "attempt": 1,
+        "started_at": "2026-07-07T19:53:57.247384",
+        "ended_at": "2026-07-07T19:53:57.438924",
+        "latency_ms": 191,
         "input": {
           "email": "b@example.com"
         },
@@ -1986,9 +1978,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.585405",
-        "ended_at": "2026-04-17T16:06:06.705371",
-        "latency_ms": 119,
+        "started_at": "2026-07-07T19:53:57.438951",
+        "ended_at": "2026-07-07T19:53:57.545617",
+        "latency_ms": 106,
         "input": {
           "order_id": "ORD-1001"
         },
@@ -1997,7 +1989,7 @@
           "status": "delivered",
           "delivered_days_ago": 3,
           "amount": 1499.0,
-          "timestamp": "2026-04-17T16:06:06.705326"
+          "timestamp": "2026-07-07T19:53:57.545606"
         },
         "error": null
       },
@@ -2005,9 +1997,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.705429",
-        "ended_at": "2026-04-17T16:06:06.823080",
-        "latency_ms": 117,
+        "started_at": "2026-07-07T19:53:57.545642",
+        "ended_at": "2026-07-07T19:53:57.643018",
+        "latency_ms": 97,
         "input": {
           "query": "refund: refund for accidental purchase"
         },
@@ -2031,9 +2023,9 @@
         "name": "check_refund_eligibility",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.823113",
-        "ended_at": "2026-04-17T16:06:06.975895",
-        "latency_ms": 152,
+        "started_at": "2026-07-07T19:53:57.643053",
+        "ended_at": "2026-07-07T19:53:57.794977",
+        "latency_ms": 151,
         "input": {
           "order_id": "ORD-1001"
         },
@@ -2047,9 +2039,9 @@
         "name": "issue_refund",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.975991",
-        "ended_at": "2026-04-17T16:06:07.053538",
-        "latency_ms": 77,
+        "started_at": "2026-07-07T19:53:57.795002",
+        "ended_at": "2026-07-07T19:53:57.894104",
+        "latency_ms": 99,
         "input": {
           "order_id": "ORD-1001",
           "amount": 1499.0
@@ -2065,9 +2057,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:07.053616",
-        "ended_at": "2026-04-17T16:06:07.191767",
-        "latency_ms": 138,
+        "started_at": "2026-07-07T19:53:57.894137",
+        "ended_at": "2026-07-07T19:53:57.937025",
+        "latency_ms": 42,
         "input": {
           "ticket_id": "T-019",
           "message": "Refund processed. Refund id: RF-ORD-1001. Amount will reflect in 3-5 business days."
@@ -2080,13 +2072,13 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:06.231281"
+    "created_at": "2026-07-07T19:53:57.245583"
   },
   {
     "ticket_id": "T-020",
     "category": "shipping",
     "priority": "medium",
-    "confidence": 0.8,
+    "confidence": 0.64,
     "resolvable": true,
     "reasoning_summary": "customer_tier=bronze; status_path=resolved",
     "final_action": "status_replied",
@@ -2095,11 +2087,24 @@
     "tool_calls": [
       {
         "name": "get_customer",
-        "status": "ok",
+        "status": "error",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.416155",
-        "ended_at": "2026-04-17T16:06:06.452489",
+        "started_at": "2026-07-07T19:53:57.255853",
+        "ended_at": "2026-07-07T19:53:57.292259",
         "latency_ms": 36,
+        "input": {
+          "email": "c@example.com"
+        },
+        "output": null,
+        "error": "get_customer timeout"
+      },
+      {
+        "name": "get_customer",
+        "status": "ok",
+        "attempt": 2,
+        "started_at": "2026-07-07T19:53:57.442725",
+        "ended_at": "2026-07-07T19:53:57.562757",
+        "latency_ms": 120,
         "input": {
           "email": "c@example.com"
         },
@@ -2114,9 +2119,9 @@
         "name": "get_order",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.452580",
-        "ended_at": "2026-04-17T16:06:06.485804",
-        "latency_ms": 33,
+        "started_at": "2026-07-07T19:53:57.562773",
+        "ended_at": "2026-07-07T19:53:57.680965",
+        "latency_ms": 118,
         "input": {
           "order_id": "ORD-1005"
         },
@@ -2125,7 +2130,7 @@
           "status": "delivered",
           "delivered_days_ago": 1,
           "amount": 1999.0,
-          "timestamp": "2026-04-17T16:06:06.485779"
+          "timestamp": "2026-07-07T19:53:57.680952"
         },
         "error": null
       },
@@ -2133,9 +2138,9 @@
         "name": "search_knowledge_base",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.485838",
-        "ended_at": "2026-04-17T16:06:06.644940",
-        "latency_ms": 159,
+        "started_at": "2026-07-07T19:53:57.680983",
+        "ended_at": "2026-07-07T19:53:57.758337",
+        "latency_ms": 77,
         "input": {
           "query": "shipping: track shipment and delivery ETA"
         },
@@ -2159,9 +2164,9 @@
         "name": "send_reply",
         "status": "ok",
         "attempt": 1,
-        "started_at": "2026-04-17T16:06:06.645004",
-        "ended_at": "2026-04-17T16:06:06.822710",
-        "latency_ms": 177,
+        "started_at": "2026-07-07T19:53:57.758381",
+        "ended_at": "2026-07-07T19:53:57.958596",
+        "latency_ms": 200,
         "input": {
           "ticket_id": "T-020",
           "message": "Current order status: delivered. Guidance: Refund allowed within 7 days from delivery for undamaged products."
@@ -2174,6 +2179,6 @@
         "error": null
       }
     ],
-    "created_at": "2026-04-17T16:06:06.416116"
+    "created_at": "2026-07-07T19:53:57.255009"
   }
 ]
